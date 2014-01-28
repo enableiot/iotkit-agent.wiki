@@ -1,0 +1,89 @@
+Registration process
+
+Upon initial connection to the server, the device sends its registration information, basic capabilities, metrics metadata and configuration to the /server/registration topic. This step is used to inform the server of what the services it will require and how to attach it to server supported services.  In case of services or metrics that have been made available after registration a re-registration message should be sent from the device to the server.
+
+ 
+* Registration is published to `/server/registration`
+* Response sent to `/server/registration_status`
+
+Mandatory fields for message are:
+
+* `protocol_version` – currently use 1
+* `timestamp` – in miliseconds from EPOCH
+* `sender_id` – the gatewayid – usually MAC address
+* `msg_type` – possible values: 
+    * `device_registration_msg` – for new device or no change
+    * `device_capability_registration_msg` – for all type of changes (property, metric, service, etc…) 
+
+The following 2 properties:
+
+    hardware_vendor
+    hardware_model
+
+Each registration must contain at least one peripheral that is the gateway; identified by:
+
+* `uuid` – ‘self’
+* `type` – ‘gateway’
+
+Each peripheral can have one or more services – key is name & version. Service metadata contains device capabilities and metrics. Mandatory fields are:
+
+    loaded
+    enabled
+
+Metrics contain 4 mandatory fields:
+
+    units
+    data_type (Possible values: float, boolean, integer, string)
+    items (Always use 1)
+    name
+
+## Registration example 
+
+    {
+      "protocol_version": "1.0",
+      "timestamp": "<timestamp in miliseconds>",
+      "sender_id": "<device_id>",
+      "msg_type": "device_registration_msg",
+      "properties": {
+        "hardware_vendor": "vendor",
+        "hardware_model": "hardware",
+        "Model Name": "Outside Sensor",
+        "Firmware Version": "1.0.0.1"
+      },
+      "peripherals": [
+        {
+          "uuid": "self",
+          "type": "gateway",
+          "properties": {},
+          "services": [
+            {
+              "name": "service1",
+              "version": "1.0"
+            }
+          ]
+        }
+      ],
+      "service_metadata": [
+        {
+          "loaded": true,
+          "capabilities": [],
+          "enabled": true,
+          "name": "service1",
+          "version": "1.0",
+          "metrics": [
+            {
+              "units": "Celsius",
+              "data_type": "float",
+              "items": 1,
+              "name": "Temperature"
+            },
+            {
+              "units": "%",
+              "data_type": "float",
+              "items": 1,
+              "name": "Humidity"
+            }
+          ]
+        }
+      ]
+    }
