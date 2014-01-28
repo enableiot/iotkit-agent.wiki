@@ -1,4 +1,4 @@
-Registration process
+> TODO: still needs sequence diagram
 
 Upon initial connection to the server, the device sends its registration information, basic capabilities, metrics metadata and configuration to the /server/registration topic. This step is used to inform the server of what the services it will require and how to attach it to server supported services.  In case of services or metrics that have been made available after registration a re-registration message should be sent from the device to the server.
 
