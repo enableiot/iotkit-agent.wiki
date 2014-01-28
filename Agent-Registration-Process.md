@@ -7,16 +7,18 @@ During the initial connection to the server, device sends its registration infor
 ## Topics
 
 Registration is published to
+
     /server/registration
 
 Response sent to 
+
     /server/registration_status
 
 Mandatory fields for message are:
 
 * `protocol_version` – currently use 1
-* `timestamp` – in miliseconds from EPOCH
-* `sender_id` – the gatewayid – usually MAC address
+* `timestamp` – in milliseconds from EPOCH
+* `sender_id` – the gateway_id (usually MAC address)
 * `msg_type` – possible values: 
     * `device_registration_msg` – for new device or no change
     * `device_capability_registration_msg` – for all type of changes (`property`, `metric`, `service`, etc…) 
