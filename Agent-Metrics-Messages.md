@@ -9,8 +9,7 @@ Example:
     
 JSON input format as follows: 
 
-* Msg_type: `metrics_msg`
-* 1 gateway `per message`
+* Msg_type: `metrics_msg` - (1 gateway per message)
 * Supports multiple: `data_source`, `metric`, `values` in 3 different arrays 
 
 ## Format example: 
