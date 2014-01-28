@@ -13,7 +13,7 @@ Mandatory fields for message are:
 * `sender_id` – the gatewayid – usually MAC address
 * `msg_type` – possible values: 
     * `device_registration_msg` – for new device or no change
-    * `device_capability_registration_msg` – for all type of changes (property, metric, service, etc…) 
+    * `device_capability_registration_msg` – for all type of changes (`property`, `metric`, `service`, etc…) 
 
 The following 2 properties:
 
@@ -22,8 +22,8 @@ The following 2 properties:
 
 Each registration must contain at least one peripheral that is the gateway; identified by:
 
-* `uuid` – ‘self’
-* `type` – ‘gateway’
+* `uuid` – (self)
+* `type` – (gateway)
 
 Each peripheral can have one or more services – key is name & version. Service metadata contains device capabilities and metrics. Mandatory fields are:
 
