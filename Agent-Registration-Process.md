@@ -1,10 +1,16 @@
 > TODO: still needs sequence diagram
 
-Upon initial connection to the server, the device sends its registration information, basic capabilities, metrics metadata and configuration to the /server/registration topic. This step is used to inform the server of what the services it will require and how to attach it to server supported services.  In case of services or metrics that have been made available after registration a re-registration message should be sent from the device to the server.
+During the initial connection to the server, device sends its registration information, basic capabilities, metrics metadata and configuration to the `/server/registration` topic. This step is used to inform the server of what services it will require and how to attach device submissions to supported services.
 
- 
-* Registration is published to `/server/registration`
-* Response sent to `/server/registration_status`
+> Note, in case of services or metrics that have been made available after registration a re-registration message should be sent from the device to the server.
+
+## Topics
+
+Registration is published to
+    /server/registration
+
+Response sent to 
+    /server/registration_status
 
 Mandatory fields for message are:
 
