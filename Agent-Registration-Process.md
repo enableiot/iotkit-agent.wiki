@@ -14,6 +14,8 @@ Response sent to
 
     /server/registration_status
 
+TODO: Review if we need to add the device_id on the "/server/registration_status/” topic in order to send the results only to the device that has started the registration request.
+
 Mandatory fields for message are:
 
 * `protocol_version` – currently use 1
