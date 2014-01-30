@@ -95,3 +95,24 @@ Metrics contain 4 mandatory fields:
         }
       ]
     }
+
+## Registration response
+After device sends registration message to the broker it is handled by the cloud and a matching account is identified. Incase of successful matching account to Gateway a "true" status response is being sent back to the gateway.
+
+    {
+    "response": {
+        "device_id": "<gatewayID>",
+        "account_id": "<account_id>",
+        "status": true
+    },
+    "msg_type": "device_registration_status_msg",
+    "sender_id": "SVUUID00000001",
+    "timestamp": "timestamp in miliseconds from EPOCH"
+    }
+
+    
+
+
+
+
+
