@@ -1,18 +1,12 @@
-> TODO: still needs sequence diagram
+## Registration 
 
 During the initial connection to the server, device sends its registration information, basic capabilities, metrics metadata and configuration to the `/server/registration` topic. This step is used to inform the server of what services it will require and how to attach device submissions to supported services.
 
 > Note, in case of services or metrics that have been made available after registration a re-registration message should be sent from the device to the server.
 
-## Topics
-
 Registration is published to
 
     /server/registration
-
-Response sent to 
-
-    /server/registration_status
 
 > TODO: Review if we need to add the device_id on the "/server/registration_status/” topic in order to send the results only to the device that has started the registration request.
 
@@ -47,7 +41,7 @@ Metrics contain 4 mandatory fields:
     items (Always use 1)
     name
 
-## Registration example 
+### Example 
 
     {
       "protocol_version": "1.0",
@@ -100,6 +94,12 @@ Metrics contain 4 mandatory fields:
 
 ## Registration response
 After device sends registration message to the broker it is handled by the cloud and a matching account is identified. Incase of successful matching account to Gateway a "true" status response is being sent back to the gateway.
+
+### Topic
+
+    /server/registration_status
+
+### Example
 
     {
     "response": {
