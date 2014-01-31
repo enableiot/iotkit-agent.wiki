@@ -8,8 +8,6 @@ Registration is published to
 
     /server/registration
 
-> TODO: Review if we need to add the device_id on the "/server/registration_status/” topic in order to send the results only to the device that has started the registration request.
-
 Mandatory fields for message are:
 
 * `protocol_version` – currently use 1
@@ -98,6 +96,8 @@ After device sends registration message to the broker it is handled by the cloud
 ### Topic
 
     /server/registration_status
+
+> TODO: Review if we need to add the device_id on the "/server/registration_status/” topic in order to send the results only to the device that has started the registration request.
 
 ### Example
 
