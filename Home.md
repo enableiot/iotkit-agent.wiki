@@ -1,4 +1,3 @@
 Welcome to the iotkit-agent wiki!
 
-* [[Agent Registration Process]]
-* [[Agent Metrics Messages]]
+See (Samples Repo)[https://github.com/enableiot/iotkit-samples/wiki] 
