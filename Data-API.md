@@ -71,7 +71,7 @@ Retrieve data from specific device.
       "metrics": [
         {
           "id": "<component_type_id>",
-          "op": "none" // currently it's the only supported
+          "op": "none" // currently it's the only value supported
         }
       ]
     }
