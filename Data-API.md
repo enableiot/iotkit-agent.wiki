@@ -98,7 +98,7 @@ Retrieve data from specific device.
 |-----|--------------------|---------|
 |from|seconds to go back to|2592000 (last month)|
 
-    
+#### Response
     Response 
     HTTP 200 OK (application/json)
     {
