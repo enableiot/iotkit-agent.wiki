@@ -56,57 +56,48 @@ Retrieve data from specific device.
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+
     Request (application/json)
-    POST /data/search
+    POST accounts/{accountId}/data/search
     {
-        "from": 4234234234,
-        "to": 2421423423,
-        "targetFilter": {
-            "criteria": [
-                {
-                    "or": [
-                        {
-                            "property": "name", 
-                            "operator": "like"
-                            "value": "D1"
-                        },
-                        {
-                            "property": "name", 
-                            "operator": "like"
-                            "value": "D1"
-                        },
-                        {
-                            "property": "tags", 
-                            "operator": "in"
-                            "value": ["salta", "jujuy"]
-                        }
-                    ]
-                },
-                {
-                    "property": "model", 
-                    "operator": "eq"
-                    "value": "Temp1"
-                }
-            ],
-            "limit" : 10,
-            "offset": 20
-        },
-        "metrics" : [
-            {
-                "id": "436e7e74-6771-4898-9057-26932f5eb7e1",
-                "op": "avg"
-            },
-            {
-                "id": "436e7e74-6771-4898-9057-26932f5eb7e1",
-                "op": "none"
-            },
-            {
-                "id": "436e7e74-6771-4898-9057-26932f5eb7e1",
-                "op": "avg"
-            }
-        ],
-        "maxPoints": 100
+      "from": <backward_miliseconds>,
+      "targetFilter": {
+        "deviceList": [
+          "<device_Id>"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "<component_type_id>",
+          "op": "none" // currently it's the only supported
+        }
+      ]
     }
+
+#### Other example using device selection criteria
+
+    POST accounts/{accountId}/data/search
+    {
+      "from": <backward_miliseconds>,
+      "targetFilter": {
+        "criteria": {
+          "<device_property>": {"operator" : "<in|neq|eq|gt|lt>", "value":"<value_of_property>"}
+        }
+      },
+      "metrics": [
+        {
+          "id": "temperature.v1.0",
+          "op": "none"
+        }
+      ]
+    }
+
+####Request Body
+|Param|Description         |Value    |
+|-----|--------------------|---------|
+|from|seconds to go back to|2592000 (last month)|
+
     
     Response 
     HTTP 200 OK (application/json)
