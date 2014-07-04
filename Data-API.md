@@ -8,6 +8,7 @@ Submit data from specific device.
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Device Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
 |DeviceId|URL Slug|The ID of the device from which the data is being submitted|AA-BB-CC-DD-EE-FF-11|
+    
     Request (application/json)
     POST /data/{deviceId}
     {
@@ -87,7 +88,7 @@ Retrieve data from specific device.
       },
       "metrics": [
         {
-          "id": "temperature.v1.0",
+          "id": "component_type_id",
           "op": "none"
         }
       ]
@@ -97,6 +98,9 @@ Retrieve data from specific device.
 |Param|Description         |Value    |
 |-----|--------------------|---------|
 |from|seconds to go back to|2592000 (last month)|
+|targetFilter|the filter object that will be used to select devices| "criteria" or "deviceList" |
+|maxPoints|number of dataPoints to return | 100 |
+|metrics|array of metrics (data series) to return | see "metric array example" |
 
 #### Response
     Response 
