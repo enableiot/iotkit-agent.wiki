@@ -98,12 +98,9 @@ Retrieve data from specific device.
 |Param|Description         |Value    |
 |-----|--------------------|---------|
 |from|seconds to go back to|2592000 (last month)|
-|targetFilter|the filter object that will be used to select devices| "criteria" or "deviceList" (see definition below) |
+|targetFilter|the filter object that will be used to select devices| "criteria" \| "deviceList" (see definition below) |
 |maxPoints|number of dataPoints to return | 100 |
-|metrics|array of metrics (data series) to return | "metrics": [ 
-{"id": "temperature.v1.0",
- "op": "none"}
-]|
+|metrics|array of metrics (data series) to return | "metrics": [ {"id": "temperature.v1.0",</br> "op": "none"}]|
 
 ####Device List Example
     "deviceList": [
