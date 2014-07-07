@@ -27,7 +27,7 @@ An admin can change the token at any time using the UI.
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|accountId|URL Slug|The ID of an Account. In order to obtain the Account Id, we need first obtain an [Authorization Token](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-get-a-new-authorization-token-users) and then get the [Authorization Token Info](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-getting-authorization-token-info)|534da46c820cb9f74a0d3de6|
 
     Request
     GET /accounts/{accountId}
