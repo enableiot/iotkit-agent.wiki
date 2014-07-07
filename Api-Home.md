@@ -18,7 +18,7 @@ The server will use that access token to authenticate each request and to author
 
 API entry point.
 
-    ####/v1/api
+    /v1/api
 
 > Note, while the individual messages are versioned, the entire API version will need to change when message changes result endpoint incompatibility. 
 
