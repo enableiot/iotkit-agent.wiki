@@ -1,5 +1,3 @@
-[[Tech Opens]]
-
 This API represents an external service for interacting with the enableiot.com system
 
 ### API Authorization
