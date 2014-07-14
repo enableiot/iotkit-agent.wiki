@@ -112,7 +112,7 @@ This API is used to change the existing API Key with a new one. Important to not
 |accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
 
     Request
-    PUT /domains/{accountId}/api_key/refresh
+    PUT /accounts/{accountId}/api_key/refresh
 
     Response 204 NO CONTENT
 ***
@@ -126,6 +126,6 @@ Deletes an Account and all its data.
 |accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
     
     Request
-    DELETE /domains/{accountId}
+    DELETE /accounts/{accountId}
 
     Response 204 NO CONTENT
