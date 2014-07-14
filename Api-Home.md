@@ -47,7 +47,7 @@ API entry point.
 
 ## API Services
 
-> [CRUD](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) or create, read, update and delete, represents a set of basic functionality on am identity. 
+> [CRUD](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) or create, read, update and delete, represents a set of basic functionality on an model identity. 
 
 * [[Account Management]] - Domain CRUD
 * [[Device Management]] - Device CRUD
