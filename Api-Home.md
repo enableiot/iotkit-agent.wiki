@@ -47,11 +47,13 @@ API entry point.
 
 ## API Services
 
+> [CRUD](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) or create, read, update and delete, represents a set of basic functionality on am identity. 
+
 * [[Account Management]] - Domain CRUD
-* [[Device Management]] - Device Create, Read, Update, Delete (CRUD)
+* [[Device Management]] - Device CRUD
 * [[Component Types Catalog]] - Registry of supported Component Types
   - [[Component Types List]] - Full List of supported Component Types
 * [[Rule Management]] - Rule CRUD
-* [[Data API]] - Send Data on behalf of a specific account from specific device, and Retrieve Data according to a specified criteria
+* [[Data API]] - Send/query Data on behalf of a specific account from specific device
 * [[Alert Management]] - Alert CRUD
 * [[Error Handling]] - Error Handling Message Structure and considerations
