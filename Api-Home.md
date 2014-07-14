@@ -48,7 +48,6 @@ API entry point.
 ## API Services
 
 * [[Account Management]] - Domain CRUD
-* [[User Management]] - User CRUD
 * [[Device Management]] - Device Create, Read, Update, Delete (CRUD)
 * [[Component Types Catalog]] - Registry of supported Component Types
   - [[Component Types List]] - Full List of supported Component Types
