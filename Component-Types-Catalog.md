@@ -12,9 +12,10 @@ Get a list of all components, with minimal data for each component
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|accountId|URL Slug|The ID of an Account. |534da46c820cb9f74a0d3de6|
 
     Request
-    GET /cmpcatalog
+    GET /accounts/{accountId}/cmpcatalog
 
 	Response
 	HTTP 200 OK
@@ -51,9 +52,10 @@ Get a complete description of a component type specified by Id
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|accountId|URL Slug|The ID of an Account. |534da46c820cb9f74a0d3de6|
 |ComponentId|URL Slug|The ID of a specific component on Domain's catalog|powerswitch.v2.0|
     Request
-    GET /cmpcatalog/{componentId}
+    GET /accounts/{accountId}/cmpcatalog/{componentId}
 
     Response
     HTTP 200 OK
@@ -83,11 +85,12 @@ Searches components by any of the fields (name, type, tag, unit of measure)
 |Param|Type|Description|Value|
 |-----|:--:|-----------|-----|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|accountId|URL Slug|The ID of an Account. |534da46c820cb9f74a0d3de6|
 |filter|Query String|filter to apply to search|"filter={\<field\>:\<value\>}"|
 |sort|Query String|order of the search. field is any of the fields of component definition. order is 1 for ascending and -1 for descending|"sort={\<field\>:\<order\>[, \<field\>:\<order\>]}"|
 
     Request
-    GET /cmpcatalog/search[?params]
+    GET /accounts/{accountId}/cmpcatalog/search[?params]
 
 	Response
 	HTTP 200 OK
@@ -123,11 +126,12 @@ When creating a brand new component, dimension and version attributes are used f
 |Param|Type|Description|Value|
 |-----|:--:|-----------|-----|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|accountId|URL Slug|The ID of an Account. |534da46c820cb9f74a0d3de6|
 
 [This schema](https://github.com/enableiot/iotkit-ui/blob/master/public-interface/lib/schema-validator/schemas/component.json) describes body required attributes and their expected format.
 
     Request
-    POST /cmpcatalog
+    POST /accounts/{accountId}/cmpcatalog
 	{	
 		"dimension": "temperature",
 		"version": "2.0",
@@ -168,12 +172,13 @@ Updates a component type definition by creating a brand new component which defi
 |Param|Type|Description|Value|
 |-----|:--:|-----------|-----|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|accountId|URL Slug|The ID of an Account. |534da46c820cb9f74a0d3de6|
 |ComponentId|URL Slug|The ID of a specific component on Domain's catalog|temperature.v2.0|
 
 [This schema](https://github.com/enableiot/iotkit-ui/blob/master/public-interface/lib/schema-validator/schemas/component.json) describes body required attributes and their expected format.
 
     Request
-    PUT /cmpcatalog/{componentId}
+    PUT /accounts/{accountId}/cmpcatalog/{componentId}
 	{			
 		"format": "integer",
 		"min": 0,
@@ -200,3 +205,6 @@ Updates a component type definition by creating a brand new component which defi
 | Error code | HTTP status code | Rationale |
 |------------|------------------|-----------|
 | 5404 | 404 | Component does not exist |
+
+### How to obtain the Account Id
+In order to obtain the Account Id, we need first obtain an [Authorization Token](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-get-a-new-authorization-token-users) and then get the [Authorization Token Info](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-getting-authorization-token-info)
