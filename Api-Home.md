@@ -9,6 +9,7 @@ Nearly all of the REST methods require an access token. There are two types of a
 2. User token - this token is derived using a user's credentials. The token enables access to the user resource, the account resources associated with the user, device resources associates with those account resources, etc.
 
 ```Note:```
+
 User tokens are very powerful. Treat user tokens just as you would treat a password.
 
 For REST methods which require an access token, the token must be sent using the HTTP 'Authorization' header, like this:
