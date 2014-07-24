@@ -4,17 +4,21 @@ This API represents an external service for interacting with the enableiot.com s
 
 Nearly all of the REST methods require an access token. There are two types of access tokens:
 
-1. Device token - this token is assigned to a device (client) when it activates the device. The token has very limited permissions, such as enabling the device to create time series (register components) and to send observations for only those time series.
+1. Device token - this token is assigned to a device (client) when it activates the device. The token has very limited permissions such as enabling the device to create time series (register components) and to send observations for only those time series.
 
 2. User token - this token is derived using a user's credentials. The token enables access to the user resource, the account resources associated with the user, device resources associates with those account resources, etc.
 
     Note: user tokens are very powerful. Treat user tokens just as you would treat a password.
 
-For REST methods which require an access token, the token must be send using the HTTP 'Authorization' header, like this:
+For REST methods which require an access token, the token must be sent using the HTTP 'Authorization' header, like this:
 
     Authorization: Bearer<space><token>
 
-The server will use that access token to authenticate each request and to authorize whether the caller can perform a particular action. 
+For example:
+
+    Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9....
+
+
 
 ### API Root
 
