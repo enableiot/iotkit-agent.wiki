@@ -2,9 +2,13 @@ This API represents an external service for interacting with the enableiot.com s
 
 ### API Authorization
 
-External connectivity to the API requires an **access token**. This access token shall be asked previously to invoking the API.
-Enableiot.com is using [JWT Tokens](http://tools.ietf.org/html/draft-ietf-oauth-json-web-token-19) for authenticating API acccess either from Management UI or from a Partner System.
-Enableiot Authentication Service provides two types of tokens: Device Tokens and Admin Tokens; first one for interacting with the platform from a (or on behalf of) Device, second one to perform admin operations (Domain Management, Rule Management, Users Management)
+Nearly all of the REST methods require an access token. There are two types of access tokens:
+
+1. Device token - this token is assigned to a device (client) when it activates the device. The token has very limited permissions, such as enabling the device to create time series (register components) and to send observations for only those time series.
+
+2. User token - this token is derived using a user's credentials. The token enables access to the user resource, the account resources associated with the user, device resources associates with those account resources, etc.
+
+```Note: user tokens are very powerful. Treat user tokens just as you would treat a password.```
 
 This HTTP header string `Authorization` shall be used for each operation with the exception of implicit device registration. Comparison shall be case-sensitive. and example of how the authorization HTTP header would look like is the following:
 
