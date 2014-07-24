@@ -11,6 +11,7 @@ Nearly all of the REST methods require an access token. There are two types of a
 Note:
 User tokens are very powerful. Treat user tokens just as you would treat a password.
 
+####Authorization Header
 For REST methods which require an access token, the token must be sent using the HTTP 'Authorization' header, like this:
 
     Authorization: Bearer<space><token>
