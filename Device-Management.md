@@ -211,7 +211,7 @@ Add component to an specific device.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Authorization|HTTP Header|Device Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
 |accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
 |deviceId|URL Slug|The ID of a Device|436e7e74-6771-4898-9057-26932f5eb7e1|
 
