@@ -1,8 +1,5 @@
 This API handles Accounts and User related operations
 
-There will be an API token representing each account. It will have a role of "super user". 
-An admin can change the token at any time using the UI.
-
 ### Create an Account
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
@@ -49,10 +46,9 @@ An admin can change the token at any time using the UI.
     }
 ***
 
-### Get Global Activation Code
+### Get Account Activation Code
 
-The Global Activation Code is the transient activation code that can be used to activate devices Account wise.
-It has 1 hour duration and is renewed automatically when it expires, or can be also renewed explicitely if necessary.
+The Account Activation Code is the transient activation code that can be used to activate devices for the account. It expires after one hour.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
@@ -69,9 +65,9 @@ It has 1 hour duration and is renewed automatically when it expires, or can be a
     }
 ***
 
-### Renew Global Activation Code
+### Renew Account Activation Code
 
-Forces the renewal of the Global Activation Code.
+Forces the renewal of the Account Activation Code.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
@@ -100,20 +96,6 @@ Forces the renewal of the Global Activation Code.
         "name": "New Name"
     }
     
-    Response 204 NO CONTENT
-***
-
-### Generate the API Key for an Account.
-This API is used to change the existing API Key with a new one. Important to notice the fact that subsequent messages using the Old API will be rejected.
-
-|Param|Type|Description         |Value    |
-|-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
-
-    Request
-    PUT /accounts/{accountId}/api_key/refresh
-
     Response 204 NO CONTENT
 ***
 
