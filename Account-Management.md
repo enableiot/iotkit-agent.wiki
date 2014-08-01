@@ -13,10 +13,16 @@ This API handles Accounts and User related operations
     
     Response 201 CREATED (application/json)
     { 
-        "id": "534da46c820cb9f74a0d3de6",
-        "name": "demo5",
-        "api_key": "lirish287o2",
-        "on": 1397597292446
+        "name":"account1",
+        "healthTimePeriod":86400,
+        "created":1406919627586,
+        "updated":1406919627586,
+        "exec_interval":300,
+        "base_line_exec_interval":86400,
+        "cd_model_frequency":604800,
+        "cd_execution_frequency":600,
+        "data_retention":0,
+        "id":"20a68691-32b7-4da6-8b2a-8521ea7b864f"}'
     }
 ***
 
