@@ -13,7 +13,7 @@ This API handles Accounts and User related operations
     
     Response 201 CREATED (application/json)
     { 
-        "name":"account1",
+        "name":"New Name",
         "healthTimePeriod":86400,
         "created":1406919627586,
         "updated":1406919627586,
