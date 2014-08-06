@@ -6,8 +6,8 @@ There are two main types of components:
 See Device Registration for an example of registering list of components associated to a Device.
 ***
  
-### List all Component Types for a Domain
-Get a list of all components, with minimal data for each component
+### List all Component Types for an Account
+Get a list of all Component Types, with minimal data for each component
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
