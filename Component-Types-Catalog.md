@@ -79,47 +79,6 @@ Get a complete description of a component type specified by Id
 | 5404 | 404 | Component does not exist |
 
 ***
-### Search Component Types
-Searches components by any of the fields (name, type, tag, unit of measure)
-
-|Param|Type|Description|Value|
-|-----|:--:|-----------|-----|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The [ID](#how-to-obtain-the-account-id) of an Account. |534da46c820cb9f74a0d3de6|
-|filter|Query String|filter to apply to search|"filter={\<field\>:\<value\>}"|
-|sort|Query String|order of the search. field is any of the fields of component definition. order is 1 for ascending and -1 for descending|"sort={\<field\>:\<order\>[, \<field\>:\<order\>]}"|
-
-    Request
-    GET /accounts/{accountId}/cmpcatalog/search[?params]
-
-	Response
-	HTTP 200 OK
-	[
-		{
-			"id":"temperature.v2.0",
-			"dimension": "temperature",
-			"version": "2.0",
-			"type": "sensor",
-			"href": "<protocol>://<server:port>/cmpcatalog/temperature.v2.0"
-		},
-		{
-			"id":"humidity.v1.0",
-			"dimension": "humidity",
-			"version": "1.0",
-			"type": "sensor",
-			"href": "<protocol>://<server:port>/cmpcatalog/humidity.v1.0"
-		},
-		{
-			"id":"camera.v1.0",
-			"dimension": "camera",
-			"version": "1.0",
-			"type": "sensor",
-			"href": "<protocol>://<server:port>/cmpcatalog/camera.v1.0"
-		},		
-		
-	]
-
-***
 ### Create a new Component
 When creating a brand new component, dimension and version attributes are used for determining if the component exists. If not, a new component is created which auto-generated id results the concatenation of dimension and version values.
 
