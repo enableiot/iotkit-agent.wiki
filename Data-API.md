@@ -94,6 +94,46 @@ Retrieve data from specific device.
       ]
     }
 
+#### Download as CSV
+
+    POST accounts/{accountId}/data/search?output=csv
+    {
+      "from": <backward_miliseconds>,
+      "targetFilter": {
+        "criteria": {
+          "<device_property>": {"operator" : "<in|neq|eq|gt|lt>", "value":"<value_of_property>"}
+        }
+      },
+      "metrics": [
+        {
+          "id": "component_type_id",
+          "op": "none"
+        }
+      ]
+    }
+
+#### Send by email to selected recipients from this account
+
+    POST accounts/{accountId}/data/search?output=email
+    {
+      "from": <backward_miliseconds>,
+      "targetFilter": {
+        "criteria": {
+          "<device_property>": {"operator" : "<in|neq|eq|gt|lt>", "value":"<value_of_property>"}
+        }
+      },
+      "metrics": [
+        {
+          "id": "component_type_id",
+          "op": "none"
+        }
+      ],
+      "recipients" : [
+        "<email1>",
+        "<email2>"
+      ]
+    }
+
 ####Request Body
 |Param|Description         |Value    |
 |-----|--------------------|---------|
@@ -101,6 +141,7 @@ Retrieve data from specific device.
 |targetFilter|the filter object that will be used to select devices| "criteria" \| "deviceList" (see definition below) |
 |maxPoints|number of dataPoints to return | 100 |
 |metrics|array of metrics (data series) to return | "metrics": [ {"id": "temperature.v1.0","op": "none"}]|
+|recipients|array of mail message recipients, optional| "recipients": [ "example@gmail.com" ] |
 
 ####Device List Example
     "deviceList": [
@@ -153,3 +194,13 @@ Retrieve data from specific device.
             }            
         ]
     }
+
+#### Sample CSV response
+    Response 
+    HTTP 200 OK (text/csv)
+    Device Id,Device Name,Component Id,Component Name,Component Type,Time Stamp,Value
+    x0n48ix7okmqqzt897fp,Device x0n48ix7okmqqzt897fp,x0n48ix7okmqqzt897fp3,Sensor 3,humidity.v1.0,1407319322625,48.5
+    x0n48ix7okmqqzt897fp,Device x0n48ix7okmqqzt897fp,x0n48ix7okmqqzt897fp3,Sensor 3,humidity.v1.0,1407319392954,59
+    x0n48ix7okmqqzt897fp,Device x0n48ix7okmqqzt897fp,x0n48ix7okmqqzt897fp3,Sensor 3,humidity.v1.0,1407319463621,35.6666
+    x0n48ix7okmqqzt897fp,Device x0n48ix7okmqqzt897fp,x0n48ix7okmqqzt897fp3,Sensor 3,humidity.v1.0,1407319569001,30.5
+    x0n48ix7okmqqzt897fp,Device x0n48ix7okmqqzt897fp,x0n48ix7okmqqzt897fp3,Sensor 3,humidity.v1.0,1407319638636,53.6666
