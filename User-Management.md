@@ -62,12 +62,12 @@ This API handles Users
         "id":"53e94877c8406a147700b8d6", 
         "accounts": {
             "b74729f9-d608-4a23-bef1-93ef57019344":{
-                "name":"account3",
+                "name":"Group1_account",
                 "role":"admin",
                 "healthTimePeriod":86400
             }
         }, 
-        "email":"pjh003@yopmail.com", 
+        "email":"user1@example.com", 
         "verified":true,
         "termsAndConditions":true
 }
