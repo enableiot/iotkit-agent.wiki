@@ -47,7 +47,8 @@ This API handles Users
         },
         "email":"user1@example.com",
         "termsAndConditions":true,
-        "verified":true}
+        "verified":true
+    }
 ***
 
 ### Update a User
@@ -63,12 +64,11 @@ This API handles Users
         "accounts": {
             "b74729f9-d608-4a23-bef1-93ef57019344":"admin",
             "f648e7be-06eb-4d21-920c-3e451d585af9":"admin"                
-            }
         }, 
         "email":"user1@example.com", 
         "verified":true,
         "termsAndConditions":true
-}
+    }
     Response 200
 ***
 
