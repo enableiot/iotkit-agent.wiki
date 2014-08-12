@@ -18,10 +18,8 @@ This API handles Users
 #### Results
 |HTTP Response|Message|Meaning|
 |-------------|-------|-------|
-|400|{"code":400,"message":"Invalid request"}|Malformed JSON|
-|401|Unauthorized|call over http: rather than https: -or- Authorization misspelled -or- Bearer misspelled -or- expired token -or- invalid token|
-|409|{"code":2409,"message":"User already exists"}|The email address has already been used|
-|400|{"code":2401,"message":"Password too Weak"}|The password does not meet the entropy requirements|
+| 409 | {"code":2409,"message":"User already exists"} | The email address has already been used |
+| 400 | {"code":2401,"message":"Password too Weak"} | The password does not meet the entropy requirements |
 
 #### Notes:
 1. This request does not require an authentication token. The call will be rate-limited.
