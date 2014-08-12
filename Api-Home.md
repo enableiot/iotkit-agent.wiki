@@ -57,13 +57,13 @@ API entry point.
 ``` 
 
 | Object | Definition |
-|--------|------------|
+| -------- | ------------ |
 | Account | A logical organization that groups multiple devices, and allows one or more users with common interests to manage these devices. |
-| User | A human who interacts with the system though the UI. Users can have different roles. Note that multiple users can manage an account and a user can manage or view multiple accounts|
-| Time Series (sensor) | Represents a series of values obtained from a specific sensor. Examples: temperature, humidity, wind speed, geographic coordinates, sound waveforms, images. A single device can produce many time series.|
-| Actuator | Represents a setting which can be modified on a device, typically resulting in physical response. Examples: turn on a LED, capture an image. The actuator can change the setting and/or output its current state.|
-| Component | A super class of both a Time Series and an Actuator.|
-| Device | A endpoint containing one or more *components*. The components can be an integral part of the device or external objects that use the device as a hub. A device does not necessarily have a route to the cloud. Each Device has a globally unique identifier `deviceId`. |
+| User    | A human who interacts with the system though the UI. Users can have different roles. Note that multiple users can manage an account and a user can manage or view multiple accounts |
+| Time Series (sensor) | Represents a series of values obtained from a specific sensor. Examples: temperature, humidity, wind speed, geographic coordinates, sound waveforms, images. A single device can produce many time series. |
+| Actuator | Represents a setting which can be modified on a device, typically resulting in physical response. Examples: turn on a LED, capture an image. The actuator can change the setting and/or output its current state. |
+| Component | A super class of both a Time Series and an Actuator. |
+| Device    | A endpoint containing one or more *components*. The components can be an integral part of the device or external objects that use the device as a hub. A device does not necessarily have a route to the cloud. Each Device has a globally unique identifier `deviceId`. |
 
 ## API Services
 
