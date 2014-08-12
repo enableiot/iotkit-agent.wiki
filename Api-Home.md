@@ -69,13 +69,14 @@ API entry point.
 
 > [CRUD](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) or create, read, update and delete, represents a set of basic functionality on an model identity. 
 
-* [[Account Management]] - Domain CRUD
-* [[Device Management]] - Device CRUD
+* [[User Management]]
+* [[Account Management]] 
+* [[Device Management]]
 * [[Component Types Catalog]] - Registry of supported Component Types
   - [[Component Types List]] - Full List of supported Component Types
-* [[Rule Management]] - Rule CRUD
+* [[Rule Management]] 
 * [[Data API]] - Send/query Data on behalf of a specific account from specific device
-* [[Alert Management]] - Alert CRUD
+* [[Alert Management]] 
 * [[Error Handling]] - Error Handling Message Structure and considerations
 
 ### Common Errors
