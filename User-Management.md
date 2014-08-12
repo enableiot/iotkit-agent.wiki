@@ -6,24 +6,18 @@ This API handles Users
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
 
     Request
-    POST /accounts
+    POST /users
     {
-        "name": "New Name"
+        "email": "user1@example.com",
+        "password": "Passw0rd"
     }
     
     Response 201 CREATED (application/json)
     { 
-        "name":"New Name",
-        "healthTimePeriod":86400,
-        "created":1406919627586,
-        "updated":1406919627586,
-        "exec_interval":300,
-        "base_line_exec_interval":86400,
-        "cd_model_frequency":604800,
-        "cd_execution_frequency":600,
-        "data_retention":0,
-        "id":"20a68691-32b7-4da6-8b2a-8521ea7b864f"}'
+        email: "user1@example.com"
+        id: "53e95985c8406a147700b94d"
     }
+    
 ***
 
 ### Get Account information
