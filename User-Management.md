@@ -27,10 +27,10 @@ This API handles Users
 ***
 
 ### Get User information
-|Param|Type|Description         |Value    |
-|-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|userId|URL Slug|The ID of a user. This was returned when the user was created. If you don't have the userId but have user credentials, you can obtain an [Authorization Token](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-get-a-new-authorization-token-users) and then get the [Authorization Token Info](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-getting-authorization-token-info). The UserId will be the subject of the token payload. If the result body were converted to a JavaScript object, the userId would be at result["payload"]["sub"]|53e95985c8406a147700b94d|
+| Param | Type | Description         | Value    |
+| ----- | :--: | -------------------- | --------- |
+| Authorization | HTTP Header | Access Token | Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy |
+| userId | URL Slug | The ID of a user. This was returned when the user was created. If you don't have the userId but have user credentials, you can obtain an [Authorization Token](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-get-a-new-authorization-token-users) and then get the [Authorization Token Info](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-getting-authorization-token-info). The UserId will be the subject of the token payload. If the result body were converted to a JavaScript object, the userId would be at result["payload"]["sub"] | 53e95985c8406a147700b94d |
 
     Request
     GET /users/{userId}
@@ -50,68 +50,40 @@ This API handles Users
         "verified":true}
 ***
 
-### Get Account Activation Code
-
-The Account Activation Code is the transient activation code that can be used to activate devices for the account. It expires after one hour.
-
-|Param|Type|Description         |Value    |
-|-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+### Update a User
+| Param | Type | Description         | Value    |
+| ----- | :--: | -------------------- | --------- |
+| Authorization | HTTP Header | Access Token | Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy |
+| userId | URL Slug | The ID of an User | 53e95985c8406a147700b94d |
 
     Request
-    GET /accounts/{accountId}/activationcode
-    
-    Response 200 OK (application/json)
+    PUT /users/{userId}
     {
-        "activationCode": "CgSVoHee",
-        "timeLeft": 1404418861
-    }
+        "id":"53e94877c8406a147700b8d6", 
+        "accounts": {
+            "b74729f9-d608-4a23-bef1-93ef57019344":{
+                "name":"account3",
+                "role":"admin",
+                "healthTimePeriod":86400
+            }
+        }, 
+        "email":"pjh003@yopmail.com", 
+        "verified":true,
+        "termsAndConditions":true
+}
+    Response 200
 ***
 
-### Renew Account Activation Code
+### Delete a User
 
-Forces the renewal of the Account Activation Code.
+Delete a User.
 
-|Param|Type|Description         |Value    |
-|-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
-
-    Request
-    PUT /accounts/{accountId}/activationcode/refresh
-    
-    Response 200 OK (application/json)
-    {
-        "activationCode": "bBnvBWrT",
-        "timeLeft": 1404419896
-    }
-***
-
-### Update an Account
-|Param|Type|Description         |Value    |
-|-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
-
-    Request
-    PUT /accounts/{accountId}
-    {
-        "name": "New Name"
-    }
-    
-    Response 204 NO CONTENT
-***
-
-### Delete an Account.
-Deletes an Account and all its data.
-
-|Param|Type|Description         |Value    |
-|-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+| Param | Type | Description         | Value    |
+| ----- | :--: | -------------------- | --------- |
+| Authorization | HTTP Header | Access Token | Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy |
+| userId | URL Slug | The ID of a User | 53e95985c8406a147700b94d |
     
     Request
-    DELETE /accounts/{accountId}
+    DELETE /users/{userId}
 
     Response 204 NO CONTENT
