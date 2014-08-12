@@ -1,9 +1,6 @@
 This API handles Users
 
 ### Create a User
-|Param|Type|Description         |Value    |
-|-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
 
     Request
     POST /users
@@ -17,7 +14,16 @@ This API handles Users
         email: "user1@example.com"
         id: "53e95985c8406a147700b94d"
     }
-    
+
+#### Results
+|HTTP Response|Message|Meaning|
+|-------------|-------|-------|
+|409|{"code":2409,"message":"User already exists"}|The email address has already been used|
+
+#### Notes:
+1. This request does not require an authentication token. The call will be rate-limited.
+2. The email address must be unique. Attempt to create a user with an existing email will return a 409: Conflict
+3. There are entropy requirements for the password. Failure to meet those requirements will return a 400: Bad Request 
 ***
 
 ### Get User information
