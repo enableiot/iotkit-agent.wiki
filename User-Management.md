@@ -61,10 +61,8 @@ This API handles Users
     {
         "id":"53e94877c8406a147700b8d6", 
         "accounts": {
-            "b74729f9-d608-4a23-bef1-93ef57019344":{
-                "name":"Group1_account",
-                "role":"admin",
-                "healthTimePeriod":86400
+            "b74729f9-d608-4a23-bef1-93ef57019344":"admin",
+            "f648e7be-06eb-4d21-920c-3e451d585af9":"admin"                
             }
         }, 
         "email":"user1@example.com", 
