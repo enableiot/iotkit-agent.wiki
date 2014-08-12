@@ -21,8 +21,6 @@ For example:
 
     Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9....
 
-
-
 ### API Root
 
 API entry point.
@@ -48,7 +46,7 @@ API entry point.
 
 | Object | Definition |
 |-------------|--------|
-| Domain | A logic organization that groups a universe of Devices, and allows one or more users with common interests to manage these devices. |
+| Account | A logic organization that groups a universe of Devices, and allows one or more users with common interests to manage these devices. |
 | User | A human who interacts with the system though the UI. Users can have different roles. |
 | Component | Capable of outputting data. Each Component has a globally unique identifier `cid` and a user-defined label `name`, which is unique only in the namespace of the same device. Also, the component has a `type` and other attributes taken from the components catalog. A component can be either a *metric* or an *actuator*. |
 | Metric (sensor) | Represents a series of values obtained from a specific sensor. Examples: temperature, humidity, wind speed, geographic coordinates, sound waveforms, images |
@@ -68,3 +66,12 @@ API entry point.
 * [[Data API]] - Send/query Data on behalf of a specific account from specific device
 * [[Alert Management]] - Alert CRUD
 * [[Error Handling]] - Error Handling Message Structure and considerations
+
+### Common Errors
+
+After working with many developers, these are some of the more common errors we see:
+
+|HTTP Response|Message|Meaning|
+|-------------|-------|-------|
+|400|{"code":400,"message":"Invalid request"}|Malformed JSON|
+|401|Unauthorized|call over http: rather than https: -or- Authorization misspelled -or- Bearer misspelled -or- expired token -or- invalid token|
