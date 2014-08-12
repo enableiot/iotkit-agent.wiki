@@ -32,16 +32,28 @@ API entry point.
 ## Data Structure 
 
 ```
-    Domain
-      +---Users
-      |
-      +---Devices
-          |
-          +---Components (a component is a Metric or Actuator)
-             |
-             +---Metrics
-             |
-             +---Actuators 
+ +-------+              +----+                   
+ |Account+<------------>|User|                   
+ +---+---+              +----+                   
+     |                                           
+     v                                           
+ +---+--+                                        
+ |Device|                                        
+ +---+--+                                        
+     |                                           
+     v                                           
++---------+                                      
+|Component|                                      
++----+----+                                      
+     |                                           
+     |       +--------+                          
+     --------+Actuator|                          
+     |       +--------+                          
+     |                                           
+     |       +------------+         +-----------+
+     --------+Time Series +-------->+Observation|
+             +------------+         +-----------+
+    
 ``` 
 
 | Object | Definition |
