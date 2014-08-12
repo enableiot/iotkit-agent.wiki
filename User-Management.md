@@ -22,9 +22,7 @@ This API handles Users
 | 400 | {"code":2401,"message":"Password too Weak"} | The password does not meet the entropy requirements |
 
 #### Notes:
-1. This request does not require an authentication token. The call will be rate-limited.
-2. The email address must be unique. Attempt to create a user with an existing email will return a 409: Conflict
-3. There are entropy requirements for the password. Failure to meet those requirements will return a 400: Bad Request 
+1. This request does not require an authentication token. The call will be rate-limited. 
 ***
 
 ### Get User information
@@ -34,23 +32,21 @@ This API handles Users
 |userId|URL Slug|The ID of a user. This was returned when the user was created. If you don't have the userId but have user credentials, you can obtain an [Authorization Token](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-get-a-new-authorization-token-users) and then get the [Authorization Token Info](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-getting-authorization-token-info). The UserId will be the subject of the token payload. If the result body were converted to a JavaScript object, the userId would be at result["payload"]["sub"]|53e95985c8406a147700b94d|
 
     Request
-    GET /accounts/{accountId}
+    GET /users/{userId}
     
     Response 200 OK (application/json)
     {
-        "name": "sampleaccount",
-        "api_key": "ZXTuelZUTf",
-        "public_id": "321ef007-8449-477f-9ea0-d702d77e64b9",
-        "healthTimePeriod": 86400,
-        "created": 1404415261310,
-        "updated": 1404415261310,
-        "exec_interval": 120,
-        "base_line_exec_interval": 86400,
-        "cd_model_frequency": 604800,
-        "cd_execution_frequency": 600,
-        "data_retention": 0,
-        "id": "534da46c820cb9f74a0d3de6"
-    }
+        "id":"53e95985c8406a147700b94d",
+        "accounts":{
+            "e5d969cd-e7fa-404e-a1e5-f4ce138f62c3":{
+                "name":"Group1_Account",
+                "role":"admin",
+                "healthTimePeriod":86400
+            }
+        },
+        "email":"user1@example.com",
+        "termsAndConditions":true,
+        "verified":true}
 ***
 
 ### Get Account Activation Code
