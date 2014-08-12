@@ -22,7 +22,8 @@ This API handles Users
 | 400 | {"code":2401,"message":"Password too Weak"} | The password does not meet the entropy requirements |
 
 #### Notes:
-1. This request does not require an authentication token. The call will be rate-limited. 
+1. This request does not require an authentication token. The call will be rate-limited.
+ 
 ***
 
 ### Get User information
