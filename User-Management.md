@@ -82,6 +82,6 @@ Delete a User.
 | userId | URL Slug | The ID of a User | 53e95985c8406a147700b94d |
     
     Request
-    DELETE /users/{userId}
+    DELETE /accounts/{accountId}/users/{userId}
 
     Response 204 NO CONTENT
