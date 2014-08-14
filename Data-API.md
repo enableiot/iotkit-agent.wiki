@@ -77,22 +77,7 @@ Retrieve data from specific device.
       ]
     }
 
-#### from and to
 
-* If the `to` key is omitted, data will be retrieved up to the current time.
-
-* If the `from` key is omitted, from will default to zero. If `from` is positive it will represent the number of milliseconds since Jan-01-1970T00:00:00.000. However, if `from` is negative, it represents the number of seconds to add to `to` (because the number is negative, it will decrease `to`, moving backward in time.
-
-* Due to a defect (DP-2137), the `from` parameter must be included. Set it to 0 to represent the epoch.
-
-Here are some examples:
-
-|from|to|meaning|
-|:--:|:-:|-------|
-| 0 | missing | Return all data available |
-| -86400 | missing | return all data with timestamps in the last 24 hours (86,400 seconds) |
-| 1407979291000 | 1407980711000 | return all observations with timestamps between 2014-08-13T18:21:31.000 UTC and 2014-08-13T18:45:11.000 UTC |
- 
 #### Other example using device selection criteria
 
     POST accounts/{accountId}/data/search
@@ -164,10 +149,39 @@ Here are some examples:
 |metrics|array of metrics (data series) to return | "metrics": [ {"id": "temperature.v1.0","op": "none"}]|
 |recipients|array of mail message recipients, optional| "recipients": [ "example@gmail.com" ] |
 
+#### from and to
+
+* If the `to` key is omitted, data will be retrieved up to the current time.
+
+* If the `from` key is omitted, from will default to zero. If `from` is positive it will represent the number of milliseconds since Jan-01-1970T00:00:00.000. However, if `from` is negative, it represents the number of seconds to add to `to` (because the number is negative, it will decrease `to`, moving backward in time.
+
+* Due to a defect (DP-2137), the `from` parameter must be included. Set it to 0 to represent the epoch.
+
+Here are some examples:
+
+|from|to|meaning|
+|:--:|:-:|-------|
+| 0 | missing | Return all data available |
+| -86400 | missing | return all data with timestamps in the last 24 hours (86,400 seconds) |
+| 1407979291000 | 1407980711000 | return all observations with timestamps between 2014-08-13T18:21:31.000 UTC and 2014-08-13T18:45:11.000 UTC |
+
 ####Device List Example
-    "deviceList": [
-      "<device_Id>"
-    ]
+
+Get observations timestamped in the last 24 hours, for all of the time series with a type of "temperature.v1.0" for devices "60-03-80-96-05-d8" and "22-14-21-48-59-4e":
+```
+{
+  "from": -86400,
+  "targetFilter": {
+    "deviceList": ["60-03-80-96-05-d8", "22-14-21-48-59-4e" ]
+  },
+  "metrics": [
+    {
+      "id": "temperature.v1.0",
+      "op": "none"
+    }
+  ]
+}
+```
 
 ####Criteria Example
 
