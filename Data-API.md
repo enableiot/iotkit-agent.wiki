@@ -62,7 +62,8 @@ Retrieve data from specific device.
     Request (application/json)
     POST accounts/{accountId}/data/search
     {
-      "from": <backward_miliseconds>,
+      "from": <milliseconds from epoch>,
+      "to": <milliseconds from epoch>,
       "targetFilter": {
         "deviceList": [
           "<ID>"
@@ -76,11 +77,15 @@ Retrieve data from specific device.
       ]
     }
 
+#### from and to
+
+If the "to" key is omitted, data will be retrieved up to the current time.
 #### Other example using device selection criteria
 
     POST accounts/{accountId}/data/search
     {
-      "from": <backward_miliseconds>,
+      "from": <milliseconds from epoch>,
+      "to": <milliseconds from epoch>,
       "targetFilter": {
         "criteria": {
           "<device_property>": {"operator" : "<in|neq|eq|gt|lt>", "value":"<value_of_property>"}
@@ -98,7 +103,8 @@ Retrieve data from specific device.
 
     POST accounts/{accountId}/data/search?output=csv
     {
-      "from": <backward_miliseconds>,
+      "from": <milliseconds from epoch>,
+      "to": <milliseconds from epoch>,
       "targetFilter": {
         "criteria": {
           "<device_property>": {"operator" : "<in|neq|eq|gt|lt>", "value":"<value_of_property>"}
@@ -116,7 +122,8 @@ Retrieve data from specific device.
 
     POST accounts/{accountId}/data/search?output=email
     {
-      "from": <backward_miliseconds>,
+      "from": <milliseconds from epoch>,
+      "to": <milliseconds from epoch>,
       "targetFilter": {
         "criteria": {
           "<device_property>": {"operator" : "<in|neq|eq|gt|lt>", "value":"<value_of_property>"}
@@ -137,7 +144,8 @@ Retrieve data from specific device.
 ####Request Body
 |Param|Description         |Value    |
 |-----|--------------------|---------|
-|from|seconds to go back to|2592000 (last month)|
+|from|beginning of the time window|0|
+|to|end of the time window|1407979291860|
 |targetFilter|the filter object that will be used to select devices| "criteria" \| "deviceList" (see definition below) |
 |maxPoints|number of dataPoints to return | 100 |
 |metrics|array of metrics (data series) to return | "metrics": [ {"id": "temperature.v1.0","op": "none"}]|
