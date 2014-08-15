@@ -79,6 +79,12 @@ API entry point.
 * [[Alert Management]] 
 * [[Error Handling]] - Error Handling Message Structure and considerations
 
+### Account ID
+Many of our API resource paths contain the _accountId_ as part of it. So it's important for API consumers to retrieve this information. At the moment there are two possible ways to do that:
+* After you [get an Authorization Token] (https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-get-a-new-authorization-token-users) you have to [get the info related to that token] (https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-getting-authorization-token-info). Inside this JSON there is a array which contains all the information of the accounts associated with the given token.
+* You can also get the _accountId_ from our Dashboard by going to the *Account* menu and picking up the *Details* tab.
+
+ 
 ### Common Errors
 
 After working with many developers, these are some of the more common errors we see:
