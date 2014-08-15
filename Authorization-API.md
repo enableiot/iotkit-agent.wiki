@@ -181,20 +181,12 @@ This API returns information about token grants. Will return 401 Unauthorized wh
                 "device:component:delete",
                 "auth:read"
             ],
-            "domain": {
-                "name": "testaccount1",
-                "api_key": "KMgi9eKgqT",
-                "public_id": "a45152b3-a1ee-4c91-abd2-795934b8bd9a",
-                "healthTimePeriod": 86400,
-                "created": 1399927445062,
-                "updated": 1399927445062,
-                "exec_interval": 500,
-                "base_line_exec_interval": 86400,
-                "cd_model_frequency": 259200,
-                "cd_execution_frequency": 600,
-                "data_retention": 2592000,
-                "id": "5371329cf8bbad2a27495540"
-            }
+            "accounts":[
+                {
+                    "id":"ab88a214-5b33-46a3-abf9-52ae54f88955",
+                    "name":"myaccount"
+                }
+            ]
         }
     }
 
