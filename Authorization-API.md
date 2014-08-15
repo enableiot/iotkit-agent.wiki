@@ -171,16 +171,7 @@ This API returns information about token grants. Will return 401 Unauthorized wh
             "jti": "4b11b948-1bf6-4527-90f9-6b6d50cf780b",
             "iss": "http://enableiot.com",
             "sub": "testdevice01",
-            "exp": "2024-05-09T20:45:28.070Z",
-            "scopes": [
-                "data:write",
-                "data:search",
-                "device:read",
-                "device:update",
-                "device:component:update",
-                "device:component:delete",
-                "auth:read"
-            ],
+            "exp": "2024-05-09T20:45:28.070Z",            
             "accounts":[
                 {
                     "id":"ab88a214-5b33-46a3-abf9-52ae54f88955",
