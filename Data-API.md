@@ -83,7 +83,7 @@ Retrieve data from specific device.
 |from|beginning of the time window|0|
 |to|end of the time window|1407979291860|
 |targetFilter|the filter object that will be used to select devices| "criteria" \| "deviceList" (see definition below) |
-|maxPoints|number of dataPoints to return | 100 |
+|maxPoints|number of dataPoints to return. Time period will be devided into this number of windows, and all points in each window will be averaged. DO NOT include maxPoints if you want the actual data values whcih were submitted. | 100 |
 |metrics|array of metrics (data series) to return | "metrics": [ {"id": "temperature.v1.0","op": "none"}]|
 |queryMeasureLocation|true to include the geo location of each measurement| true/false|
 |recipients|array of mail message recipients, optional| "recipients": [ "example@gmail.com" ] |
