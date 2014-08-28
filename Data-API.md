@@ -85,6 +85,7 @@ Retrieve data from specific device.
 |targetFilter|the filter object that will be used to select devices| "criteria" \| "deviceList" (see definition below) |
 |maxPoints|number of dataPoints to return | 100 |
 |metrics|array of metrics (data series) to return | "metrics": [ {"id": "temperature.v1.0","op": "none"}]|
+|queryMeasureLocation|true to include the geo location of each measurement| true/false|
 |recipients|array of mail message recipients, optional| "recipients": [ "example@gmail.com" ] |
 
 #### from and to
