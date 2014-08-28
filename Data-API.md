@@ -94,7 +94,7 @@ Retrieve data from specific device.
 
 * If the `from` key is omitted, from will default to zero. If `from` is positive it will represent the number of milliseconds since Jan-01-1970T00:00:00.000. However, if `from` is negative, it represents the number of seconds to add to `to` (because the number is negative, it will decrease `to`, moving backward in time.
 
-* Due to a defect (DP-2137), the `from` parameter must be included. Set it to 0 to represent the epoch.
+* Due to a defect (2137), the `from` parameter must be included. Set it to 0 to represent the epoch.
 
 Here are some examples:
 
