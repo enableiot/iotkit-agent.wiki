@@ -3,12 +3,13 @@ This API handles Accounts and User related operations
 ### Create an Account
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eXAi....|
+|Content-Type|HTTP Header|Type of body content|application/json|
 
     Request
     POST /accounts
     {
-        "name": "New Name"
+        "name": "AccountName"
     }
     
     Response 201 CREATED (application/json)
@@ -30,6 +31,7 @@ This API handles Accounts and User related operations
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Content-Type|HTTP Header|Type of body content|application/json|
 |accountId|URL Slug|The ID of an Account. In order to obtain the Account Id, we need first obtain an [Authorization Token](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-get-a-new-authorization-token-users) and then get the [Authorization Token Info](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-getting-authorization-token-info)|534da46c820cb9f74a0d3de6|
 
     Request
@@ -37,9 +39,7 @@ This API handles Accounts and User related operations
     
     Response 200 OK (application/json)
     {
-        "name": "sampleaccount",
-        "api_key": "ZXTuelZUTf",
-        "public_id": "321ef007-8449-477f-9ea0-d702d77e64b9",
+        "name": "AccountName",
         "healthTimePeriod": 86400,
         "created": 1404415261310,
         "updated": 1404415261310,
@@ -48,7 +48,7 @@ This API handles Accounts and User related operations
         "cd_model_frequency": 604800,
         "cd_execution_frequency": 600,
         "data_retention": 0,
-        "id": "534da46c820cb9f74a0d3de6"
+        "id": "321ef007-8449-477f-9ea0-d702d77e64b9"
     }
 ***
 
@@ -94,15 +94,25 @@ Forces the renewal of the Account Activation Code.
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Content-Type|HTTP Header|Type of body content|application/json|
 |accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
 
     Request
     PUT /accounts/{accountId}
     {
-        "name": "New Name"
+        "name": "NEWAccountName",
+        "healthTimePeriod": 86400,
+        "created": 1404415261310,
+        "updated": 1404415261310,
+        "exec_interval": 120,
+        "base_line_exec_interval": 86400,
+        "cd_model_frequency": 604800,
+        "cd_execution_frequency": 600,
+        "data_retention": 0,
+        "id": "321ef007-8449-477f-9ea0-d702d77e64b9"
     }
     
-    Response 204 NO CONTENT
+    Response 200 OK
 ***
 
 ### Delete an Account.
