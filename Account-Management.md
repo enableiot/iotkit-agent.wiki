@@ -23,14 +23,14 @@ This API handles Accounts and User related operations
         "cd_model_frequency":604800,
         "cd_execution_frequency":600,
         "data_retention":0,
-        "id":"20a68691-32b7-4da6-8b2a-8521ea7b864f"}'
+        "id":"321ef007-8449-477f-9ea0-d702d77e64b9"}'
     }
 ***
 
 ### Get Account information
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eXAi....|
 |Content-Type|HTTP Header|Type of body content|application/json|
 |accountId|URL Slug|The ID of an Account. In order to obtain the Account Id, we need first obtain an [Authorization Token](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-get-a-new-authorization-token-users) and then get the [Authorization Token Info](https://github.com/enableiot/iotkit-agent/wiki/Authorization-API#rest-api-for-getting-authorization-token-info)|534da46c820cb9f74a0d3de6|
 
@@ -58,8 +58,8 @@ The Account Activation Code is the transient activation code that can be used to
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eXAi....|
+|accountId|URL Slug|The ID of an Account|321ef007-8449-477f-9ea0-d702d77e64b9|
 
     Request
     GET /accounts/{accountId}/activationcode
@@ -77,8 +77,8 @@ Forces the renewal of the Account Activation Code.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eXAi....|
+|accountId|URL Slug|The ID of an Account|321ef007-8449-477f-9ea0-d702d77e64b9|
 
     Request
     PUT /accounts/{accountId}/activationcode/refresh
@@ -93,9 +93,9 @@ Forces the renewal of the Account Activation Code.
 ### Update an Account
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eXAi....|
 |Content-Type|HTTP Header|Type of body content|application/json|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|accountId|URL Slug|The ID of an Account|321ef007-8449-477f-9ea0-d702d77e64b9|
 
     Request
     PUT /accounts/{accountId}
@@ -120,10 +120,34 @@ Deletes an Account and all its data.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eXAi....|
+|accountId|URL Slug|The ID of an Account|321ef007-8449-477f-9ea0-d702d77e64b9|
     
     Request
     DELETE /accounts/{accountId}
 
     Response 204 NO CONTENT
+
+### Get users associated with account.
+
+|Param|Type|Description         |Value    |
+|-----|:--:|--------------------|---------|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eXAi....|
+|accountId|URL Slug|The ID of an Account|321ef007-8449-477f-9ea0-d702d77e64b9|
+
+
+    Request
+    GET /accounts/{accountId}/users
+
+    Response 200 OK (application/json)
+    [
+      {
+        "id": "53fdff4418b547e4241b8358",
+        "accounts": {
+           "321ef007-8449-477f-9ea0-d702d77e64b9": "admin"
+        },
+        "email": "your@email.com",
+        "termsAndConditions": true,
+        "verified": true
+      }
+    ]
