@@ -174,12 +174,12 @@ Activates a specific device for the specified account.
 	Request (application/json)
 
 	{ 
-		"activationCode": "ABCD-1234"
+		"activationCode": "jq4h6d2b"
 	}
 
 	Response 200 (application/json)
 {
-    "deviceToken":"eyJ0eXAi...",
+    "deviceToken":"eyJ0eX......",
     "accountId":"ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d"
 }
 
