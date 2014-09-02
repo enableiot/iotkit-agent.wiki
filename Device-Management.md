@@ -11,22 +11,22 @@ Get a list of all devices for the specified account, with minimal data for each 
     Response 200 (application/json)    
     [
         { 
-            "deviceId": "436e7e74-6771-4898-9057-26932f5eb7e1",
-            "gatewayId": "436e7e74-6771-4898-9057-26932f6e27f5",
+            "deviceId": "24-a5-80-21-5b-29",
+            "gatewayId": "24-a5-80-21-5b-29",
             "name": "Device #1",  
             "tags": ["Israel", "Tel Aviv"],
             "status": "created",
         },
         { 
-            "deviceId": "436e7e74-6771-4898-9057-26932f6e27f5",
-            "gatewayId": "436e7e74-6771-4898-9057-26932f5eb7e2",
+            "deviceId": "24-a5-80-21-5b-30",
+            "gatewayId": "24-a5-80-21-5b-30",
             "name": "Device #2",  
             "tags": ["US", "Oregon", "Portland"],
             "status": "created",
         },
         { 
-            "deviceId": "436e7e74-6771-4898-9057-26932f6e27f5",
-            "gatewayId": "436e7e74-6771-4898-9057-26932f5eb7e3",
+            "deviceId": "24-a5-80-21-5b-3a",
+            "gatewayId": "24-a5-80-21-5b-3a",
             "name": "Device #3",  
             "tags": ["US", "California", "Folsom"],
             "status": "created",
@@ -41,21 +41,21 @@ Get full detail for specific device for the specified account.
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
 |accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
-|deviceId|URL Slug|The ID of a Device|436e7e74-6771-4898-9057-26932f5eb7e1|
+|deviceId|URL Slug|The ID of a Device|24-a5-80-21-5b-29|
 
 	GET /accounts/{accountId}/devices/{deviceId}
 
     Response 200 (application/json)
     {
-            "deviceId": "685.1.1.1",
-            "gatewayId": "685.1.1.1",
-            "name": "685.1.1.1",
+            "deviceId": "24-a5-80-21-5b-29",
+            "gatewayId": "24-a5-80-21-5b-29",
+            "name": "Device 1",
             "status": "active",
             "created": 1404250013693,
             "components": [
                 {
                     "cid": "00000001-0001-0001-0001-000000000001",
-                    "name": "Temp.01.1",
+                    "name": "temp",
                     "type": "temperature.v1.0"
                 }
             ]
