@@ -207,9 +207,9 @@ Delete a specific device for this account. All data from all time series associa
 
 	Response 204
 
-### Add one Component
+### Add a Component to a device
 
-Add component to an specific device.
+Add component to an specific device. A component represents either a time series or an actuator. The type must already existing in the Component Type catalog. You can see the entries in the catalog with this [[here Component-Types-Catalog#list-all-component-types-for-an-account]]
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
@@ -222,8 +222,8 @@ Add component to an specific device.
 	Request (application/json)
 	{ 
 		"cid": "436e7e74-6771-4898-9057-26932f5eb7e1",
-		"name": "Temperature Sensor 1",
-		"type": "temperature.v1"
+		"name": "temp",
+		"type": "temperature.v1.0"
 	}
     
 	Response 201 (CREATED) application/json
