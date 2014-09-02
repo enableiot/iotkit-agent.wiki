@@ -22,7 +22,7 @@ Get a list of all devices for the specified account, with minimal data for each 
             "gatewayId": "24-a5-80-21-5b-30",
             "name": "Device #2",  
             "tags": ["US", "Oregon", "Portland"],
-            "status": "created",
+            "status": "active",
         },
         { 
             "deviceId": "24-a5-80-21-5b-3a",
