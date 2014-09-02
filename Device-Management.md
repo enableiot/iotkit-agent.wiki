@@ -3,8 +3,8 @@ Get a list of all devices for the specified account, with minimal data for each 
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eX...|
+|accountId|URL Slug|The ID of an Account|ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d|
 
 	GET /accounts/{accountId}/devices
 	
@@ -39,8 +39,8 @@ Get full detail for specific device for the specified account.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eX...|
+|accountId|URL Slug|The ID of an Account|ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d|
 |deviceId|URL Slug|The ID of a Device|24-a5-80-21-5b-29|
 
 	GET /accounts/{accountId}/devices/{deviceId}
@@ -72,12 +72,10 @@ Used to create a device. The access token in the header will be used to authenti
 
 > Device attributes should be sent as key:value pairs, where both key and value are string
 
-> [Here](https://github.com/enableiot/iotkit-ui/blob/master/public-interface/lib/schema-validator/schemas/device.json) you will find the schema against request body it's being validated
-
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eX...|
+|accountId|URL Slug|The ID of an Account|ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d|
 
 	POST /accounts/{accountId}/devices
 
@@ -118,12 +116,12 @@ Used to create a device. The access token in the header will be used to authenti
 
 ### Update One Device
 
-Update a single device. The device ID (deviceId) cannot be updated as it is the key. If the device id does not exist, an error will be thrown. The list of components represents the entire list of components for the device.
+Update a single device. The device ID (deviceId) cannot be updated as it is the key. If the device id does not exist, an error will be returned. The list of components represents the entire list of components for the device.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
-|accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eX...|
+|accountId|URL Slug|The ID of an Account|ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d|
 |deviceId|URL Slug|The ID of a Device|24-a5-80-21-5b-29|
 
 	PUT /accounts/{acountId}/devices/{deviceId}
@@ -166,7 +164,7 @@ Activates a specific device for the specified account.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eX...|
 |accountId|URL Slug|The ID of an Account|ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d|
 |deviceId|URL Slug|The ID of a Device|24-a5-80-21-5b-29|
 
@@ -201,7 +199,7 @@ Delete a specific device for this account. All data from all time series associa
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eX...|
 |accountId|URL Slug|The ID of an Account|ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d|
 |deviceId|URL Slug|The ID of a Device|24-a5-80-21-5b-29|
 
@@ -215,7 +213,7 @@ Add component to an specific device.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Device Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Authorization|HTTP Header|Device Token|Authorization: Bearer eyJ0eX...|
 |accountId|URL Slug|The ID of an Account|ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d|
 |deviceId|URL Slug|The ID of a Device|24-a5-80-21-5b-29|
 
@@ -246,7 +244,7 @@ Delete a specific component for a specific device. All data will be unavailable.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
-|Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
+|Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eX...|
 |accountId|URL Slug|The ID of an Account|ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d|
 |deviceId|URL Slug|The ID of a Device|436e7e74-6771-4898-9057-26932f5eb7e1|
 |cid|URL Slug|The ID of the component to delete|24-a5-80-21-5b-29|
