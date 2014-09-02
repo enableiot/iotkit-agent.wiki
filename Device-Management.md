@@ -54,7 +54,7 @@ Get full detail for specific device for the specified account.
             "created": 1404250013693,
             "components": [
                 {
-                    "cid": "00000001-0001-0001-0001-000000000001",
+                    "cid": "73f9fe37-bd9e-4139-b678-afdd716e7dda",
                     "name": "temp",
                     "type": "temperature.v1.0"
                 }
@@ -113,6 +113,7 @@ Used to create a device. The access token in the header will be used to authenti
 | Error code | HTTP status code | Rationale |
 |------------|------------------|-----------|
 | 1409 | 409 | Device already exists |
+| 1410 | 400 | Invalid activation code (did activation code expire?) |
 
 ### Update One Device
 
