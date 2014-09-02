@@ -72,6 +72,8 @@ Used to create a device. The access token in the header will be used to authenti
 
 > Device attributes should be sent as key:value pairs, where both key and value are string
 
+> The gatewayId should be the same as the deviceId
+
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer eyJ0eX...|
