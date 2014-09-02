@@ -154,8 +154,6 @@ Update a single device. The device ID (deviceId) cannot be updated as it is the 
             }
          } 
 
-> For example of actuator types and the supported types see [[Component Catalog]]
-
 #### Errors
 | Error code | HTTP status code | Rationale |
 |------------|------------------|-----------|
