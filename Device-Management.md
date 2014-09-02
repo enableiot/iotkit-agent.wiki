@@ -83,8 +83,8 @@ Used to create a device. The access token in the header will be used to authenti
 
 	Request (application/json)
 	{ 
-		"deviceId": "436e7e74-6771-4898-9057-26932f5eb7e1",
-		"gatewayId": "23423432-23423423-234234-3242342-423",
+		"deviceId": "24-a5-80-21-5b-29",
+		"gatewayId": "24-a5-80-21-5b-29",
 		"name": "Device #1",            
 		"tags": ["US", "California", "Sacramento"],
 		"loc": [ 45.5434085, -122.654422, 124.3 ],
@@ -97,8 +97,8 @@ Used to create a device. The access token in the header will be used to authenti
     
 	Response 201 (CREATED) application/json
 	{ 
-		"deviceId": "436e7e74-6771-4898-9057-26932f5eb7e1",
-		"gatewayId": "23423432-23423423-234234-3242342-423",
+		"deviceId": "24-a5-80-21-5b-29",
+		"gatewayId": "24-a5-80-21-5b-29",
 		"name": "Device #1",            
 		"tags": ["US", "California", "Sacramento"],
 		"loc": [ 45.5434085, -122.654422, 124.3 ],
@@ -126,16 +126,16 @@ Update a single device. The device ID (deviceId) cannot be updated as it is the 
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
 |accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
-|deviceId|URL Slug|The ID of a Device|436e7e74-6771-4898-9057-26932f5eb7e1|
+|deviceId|URL Slug|The ID of a Device|24-a5-80-21-5b-29|
 
 	PUT /accounts/{acountId}/devices/{deviceId}
 
 	Request (application/json)
 	{
-            "gatewayId": "436e7e74-6771-4898-9057-26932f6e27f5",
+            "gatewayId": "24-a5-80-21-5b-29",
             "name": "Device #1",
             "loc": [ 45.5434085, -122.654422, 124.3 ],  
-            "tags": ["Israel", "Tel Aviv", "Park Hayarkon"],            
+            "tags": ["Arizona", "Phoenix"],            
             "attributes": {
                     "vendor": "intel",
                     "platform": "x86",
@@ -145,10 +145,10 @@ Update a single device. The device ID (deviceId) cannot be updated as it is the 
 
 	Response 200 (application/json)
 	{
-            "gatewayId": "436e7e74-6771-4898-9057-26932f6e27f5",
+            "gatewayId": "24-a5-80-21-5b-29",
             "name": "Device #1",
             "loc": [ 45.5434085, -122.654422, 124.3 ],  
-            "tags": ["Israel", "Tel Aviv", "Park Hayarkon"],            
+            "tags": ["Arizona", "Phoenix"],            
             "attributes": {
                     "vendor": "intel",
                     "platform": "x86",
@@ -170,7 +170,7 @@ Activates a specific device for the specified account.
 |-----|:--:|--------------------|---------|
 |Authorization|HTTP Header|Access Token|Authorization: Bearer 23094823424y2i3uy4i2u3y4i2i43uy|
 |accountId|URL Slug|The ID of an Account|534da46c820cb9f74a0d3de6|
-|deviceId|URL Slug|The ID of a Device|436e7e74-6771-4898-9057-26932f5eb7e1|
+|deviceId|URL Slug|The ID of a Device|24-a5-80-21-5b-29|
 
 	PUT /accounts/{acountId}/devices/{deviceId}/activation
 
@@ -183,7 +183,11 @@ Activates a specific device for the specified account.
 		"activationCode": "ABCD-1234"
 	}
 
-	Response 200
+	Response 200 (application/json)
+{
+    "deviceToken":"eyJ0eXAi...",
+    "accountId":"ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d"
+}
 
 #### Errors
 | Error code | HTTP status code | Rationale |
