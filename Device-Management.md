@@ -207,7 +207,7 @@ Delete a specific device for this account. All data from all time series associa
 
 ### Add a Component to a device
 
-Add component to an specific device. A component represents either a time series or an actuator. The type must already existing in the Component Type catalog. You can see the entries in the catalog with this call: [[Component-Types-Catalog#list-all-component-types-for-an-account]]
+Add component to an specific device. A component represents either a time series or an actuator. The type must already existing in the Component Type catalog. You can see the entries in the catalog with this call: [[Component-Types-Catalog#list-all-component-types-for-an-account]]. Or, in the UI, go to the "Account" page and click the "Catalog" tab.
 
 |Param|Type|Description         |Value    |
 |-----|:--:|--------------------|---------|
