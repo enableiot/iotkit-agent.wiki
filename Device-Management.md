@@ -178,10 +178,10 @@ Activates a specific device for the specified account.
 	}
 
 	Response 200 (application/json)
-{
-    "deviceToken":"eyJ0eX......",
-    "accountId":"ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d"
-}
+        {
+            "deviceToken":"eyJ0eX......",
+            "accountId":"ed6c80f7-1914-4d21-bc26-47d0bb5fdf4d"
+        }
 
 The device token should be stored 
 
