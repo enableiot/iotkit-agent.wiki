@@ -17,4 +17,5 @@ This API handles authorization
         "token": "eyJ0eXAi..."
     }
 
+* Notes: This call also refreshes the token.
 ***
