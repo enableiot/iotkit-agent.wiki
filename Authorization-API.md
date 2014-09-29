@@ -1,0 +1,20 @@
+This API handles authorization
+
+### Get token
+| Param | Type | Description         | Value    |
+| ----- | :--: | -------------------- | --------- |
+| Content-Type | HTTP Header | content type | Content-type: application/json|
+
+    Request
+    POST /v1/api/auth/token
+    {
+        "username": "test@example.com",
+        "password": "Passw0rd"
+    }
+    
+    Response 200 OK (application/json)
+    {
+        "token": "eyJ0eXAi..."
+    }
+
+***
