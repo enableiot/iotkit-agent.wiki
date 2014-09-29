@@ -1,6 +1,6 @@
 This API handles authorization
 
-### Get token
+### Get user JWT token
 | Param | Type | Description         | Value    |
 | ----- | :--: | -------------------- | --------- |
 | Content-Type | HTTP Header | content type | Content-type: application/json|
